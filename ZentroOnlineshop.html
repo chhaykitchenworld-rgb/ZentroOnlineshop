@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zentro Mini Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Noto Sans', sans-serif;
+        background: #fef5fb;
+    }
+    .header {
+        background: linear-gradient(90deg, #f89bde, #f55db1);
+        padding: 20px;
+        text-align: center;
+        color: white;
+        font-size: 1.2rem;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+    }
+    .profile {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        background: white;
+        border-radius: 15px;
+        margin: -40px 15px 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .profile img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        margin-right: 15px;
+    }
+    .stats {
+        display: flex;
+        justify-content: space-around;
+        padding: 15px;
+        background: white;
+        margin: 10px 15px;
+        border-radius: 15px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .stat {
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    Holiday Store App
+</div>
+
+<div class="profile">
+    <img id="userPhoto" src="" alt="Profile">
+    <div>
+        <div id="userName" style="font-weight: bold; font-size: 1.1rem;"></div>
+        <div style="font-size: 0.9rem; color: #777;">Welcome back!</div>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <div style="font-size: 1.4rem; font-weight: bold;">0</div>
+        <div>Points</div>
+    </div>
+    <div class="stat">
+        <div style="font-size: 1.4rem; font-weight: bold;">0</div>
+        <div>Gifts</div>
+    </div>
+</div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+    let tg = window.Telegram.WebApp;
+    tg.expand();
+
+    let user = tg.initDataUnsafe.user;
+
+    if(user) {
+        document.getElementById("userName").innerText = user.username || (user.first_name + " " + (user.last_name || ""));
+        document.getElementById("userPhoto").src = user.photo_url || "https://via.placeholder.com/60";
+    } else {
+        document.getElementById("userName").innerText = "Guest";
+        document.getElementById("userPhoto").src = "https://via.placeholder.com/60";
+    }
+</script>
+
+</body>
+</html>
